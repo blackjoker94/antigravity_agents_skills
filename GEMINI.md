@@ -119,3 +119,10 @@ Rules below only cover things that OVERRIDE defaults or encode project decisions
 - Dispose controllers and focus nodes in `StatefulWidget.dispose()`
 - Prefer small, composed widgets to minimize rebuild scope
 - Use `BlocBuilder`/`BlocSelector` on the smallest widget that needs the state — never at the top of the tree
+
+---
+
+# Section C — Antigravity IDE Update Rule
+
+- When the user asks to update Antigravity, mentions an upcoming Antigravity update, or reports an Antigravity IDE update prompt/loop, **do NOT run the default in-app updater directly**.
+- Read and follow the global rule `~/.gemini/config/rules/antigravity-update.md` (source: `D:\programming\projects\antigravity_agents_skills\ANTIGRAVITY_UPDATE_RULE.md`), which aligns the `D:\programming\Antigravity IDE\Antigravity IDE` registry paths and runs `D:\programming\install_antigravity_update.bat` detached from the IDE process tree (`--delay`).
