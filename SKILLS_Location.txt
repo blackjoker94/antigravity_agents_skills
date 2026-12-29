@@ -1,11 +1,34 @@
-# Skills Location Reference
+# Antigravity Customizations Location Reference
 
-## Global Skills (applied to ALL workspaces)
-C:\Users\<machine_name>\.gemini\config\skills\
+## Global Always-On Rule (Slim, Universal)
+%USERPROFILE%\.gemini\GEMINI.md                 <- synced from global/GEMINI.md
 
-Installed:
-- flutter-code-review  → run before marking any task done
-- flutter-cubit        → scaffold Cubit + sealed state
+## Global Modular Rules (YAML trigger frontmatter required)
+%USERPROFILE%\.gemini\config\rules\
+- flutter-architecture.md (trigger: glob: "pubspec.yaml, **/pubspec.yaml, *.dart, **/*.dart")
+- antigravity-update.md   (trigger: model_decision)
 
-## Per-Project Skills (project-specific overrides)
+## Global Custom Subagents
+%USERPROFILE%\.gemini\config\agents\
+- flutter-reviewer.md     -> Read-only isolated review & verification gate
+
+## Global Lifecycle Hooks
+%USERPROFILE%\.gemini\config\hooks.json
+%USERPROFILE%\.gemini\config\hooks\
+- flutter-guard.mjs       -> PreToolUse / PostToolUse architecture & no-codegen guardrails
+
+## Global Skills (Progressive Disclosure)
+%USERPROFILE%\.gemini\config\skills\
+- flutter-cubit/SKILL.md                       -> Scaffold/refactor Cubit + Dart 3 sealed state
+- flutter-cubit/references/advanced-states.md  -> Refresh/mutation, pagination, multi-repo & use_case migration
+- flutter-unit-test/SKILL.md                   -> Zero-codegen unit tests (mocktail / pure-Dart fakes)
+- stitch-ui-workflow/SKILL.md                  -> Mandatory Stitch-first UI workflow (design -> verify -> implement)
+
+## Per-Project Overrides (optional)
 <project-root>/.agents/skills/<skill-name>/SKILL.md
+<project-root>/.agents/rules/<rule-name>.md
+
+## Sync & Reload
+powershell -ExecutionPolicy Bypass -File .\sync-skills.ps1
+Antigravity App/IDE: auto-reloads on next turn
+Antigravity CLI:     /skills reload

@@ -1,79 +1,41 @@
-# New Flutter Project Setup — Antigravity Agent Rules
+# Antigravity Global Setup (Zero Per-Project Copy Required)
 
-## How the System Works
+Everything in this repository is **machine-global** for Antigravity (App, IDE, and CLI). Once synced with `.\sync-skills.ps1`, every Flutter and non-Flutter project on your machine automatically receives the right rules, skills, hooks, and reviewer subagent with **zero duplication**.
 
-| What | Where | Scope | Commit to Git? |
+## Architecture
+
+| Repo Source | Live Global Path | Activation | Purpose |
 |---|---|---|---|
-| **Project Rules** | `<project-root>/GEMINI.md` | This project only, travels with git | ✅ Yes |
-| **Claude Rules** | `<project-root>/CLAUDE.md` | Claude model only, travels with git | ✅ Yes |
-| **Global Skills** | `~/.gemini/config/skills/` | Every workspace on this machine | ❌ No (already installed) |
+| `global/GEMINI.md` | `~/.gemini/GEMINI.md` | Always on | Slim universal engineering rules + Stitch/Reviewer workflow gates + update pointer (no Flutter token leak) |
+| `rules/flutter-architecture.md` | `~/.gemini/config/rules/flutter-architecture.md` | `trigger: glob` (`pubspec.yaml, **/pubspec.yaml, *.dart, **/*.dart`) | Flutter Clean Architecture, Cubit, no-codegen, `get_it`, build discipline, and `flutter-unit-test` rules |
+| `rules/antigravity-update.md` | `~/.gemini/config/rules/antigravity-update.md` | `trigger: model_decision` | Detached D:-drive Antigravity IDE updater procedure |
+| `agents/flutter-reviewer.md` | `~/.gemini/config/agents/flutter-reviewer.md` | Subagent (`invoke_subagent`) | Isolated read-only review & verification gate (`analyze`, `test`, boundary checks) |
+| `hooks/hooks.json` + `hooks/flutter-guard.mjs` | `~/.gemini/config/hooks.json` + `~/.gemini/config/hooks/flutter-guard.mjs` | `PreToolUse` / `PostToolUse` | Hard blocks `package:flutter/` in `domain/`, `domain/use_case/`, `freezed`/`build_runner`/`mockito`, and generated files |
+| `skills/flutter-cubit/` | `~/.gemini/config/skills/flutter-cubit/` | Progressive disclosure | Dart 3 `sealed class` Cubit + state scaffolding + `references/advanced-states.md` |
+| `skills/flutter-unit-test/` | `~/.gemini/config/skills/flutter-unit-test/` | Progressive disclosure | Zero-codegen deterministic unit tests (`mocktail` / fakes) |
+| `skills/stitch-ui-workflow/` | `~/.gemini/config/skills/stitch-ui-workflow/` | Progressive disclosure | Mandatory Stitch-first UI workflow (Design → Verify in Stitch → Implement) |
 
-> **Skills are machine-global** — you install them once and they work in every project automatically. You never need to commit them per project.
-
-> **Rules (`GEMINI.md` + `CLAUDE.md`) are per-project** — commit them to every Flutter project repo so they travel with the code.
+> **Save ~1,400 tokens per turn on existing Flutter repos:** Because everything is loaded globally via `~/.gemini/`, you no longer need duplicate `<project-root>/GEMINI.md` or `<project-root>/CLAUDE.md` files in your personal repos. Feel free to remove them from existing local projects so Antigravity doesn't load rules twice.
 
 ---
 
-## Steps for Every New Flutter Project
-
-### Step 1 — Copy rule files into the project root
-
-From this repo (`antigravity_agents_skills`), copy these 2 files into the root of your new Flutter project:
-
-```
-GEMINI.md  →  <new-project-root>/GEMINI.md
-CLAUDE.md  →  <new-project-root>/CLAUDE.md
-```
-
-Or via PowerShell (replace `<project-path>` with your project path):
+## Install / Sync on This or a New Machine
 
 ```powershell
-Copy-Item "d:\programming\antigravity_agents_skills\GEMINI.md" "<project-path>\GEMINI.md"
-Copy-Item "d:\programming\antigravity_agents_skills\CLAUDE.md" "<project-path>\CLAUDE.md"
+powershell -ExecutionPolicy Bypass -File "d:\programming\projects\antigravity_agents_skills\sync-skills.ps1"
 ```
 
-### Step 2 — Commit them
+- **Antigravity App / IDE**: Changes take effect automatically on the next message.
+- **Antigravity CLI**: Run `/skills reload` inside an active session (or start a new session).
 
-```bash
-git add GEMINI.md CLAUDE.md
-git commit -m "chore: add Antigravity agent rules"
-```
+## Updating Customizations
 
-### Step 3 — Open the project in Antigravity
-
-That's it. Both models will now automatically pick up the rules:
-- Gemini reads `GEMINI.md`
-- Claude reads `CLAUDE.md`
-- Both models see `flutter-code-review` and `flutter-cubit` skills globally
-
----
-
-## On a New Machine
-
-If you're on a new computer, skills are **not** committed — you need to reinstall them once:
-
-```powershell
-# Create skill directories
-New-Item -ItemType Directory -Path "$env:USERPROFILE\.gemini\config\skills\flutter-code-review" -Force
-New-Item -ItemType Directory -Path "$env:USERPROFILE\.gemini\config\skills\flutter-cubit" -Force
-
-# Copy skill files from this repo
-Copy-Item "d:\programming\antigravity_agents_skills\skills\flutter-code-review\SKILL.md" "$env:USERPROFILE\.gemini\config\skills\flutter-code-review\SKILL.md"
-Copy-Item "d:\programming\antigravity_agents_skills\skills\flutter-cubit\SKILL.md" "$env:USERPROFILE\.gemini\config\skills\flutter-cubit\SKILL.md"
-```
-
----
-
-## Updating Rules
-
-When you update `GEMINI.md`, always keep `CLAUDE.md` in sync (same content, different file). Both files live in this repo as the source of truth.
-
----
+1. Edit the source file inside this repository (`global/`, `rules/`, `agents/`, `hooks/`, or `skills/`).
+2. Keep YAML frontmatter (`trigger:` on every file in `rules/`, `name` + `description` on every `SKILL.md`, valid active tool names on `agents/*.md`).
+3. Re-run `.\sync-skills.ps1` and verify all SHA-256 checks report `True`.
 
 ## Verify It's Working
 
-After opening a project in Antigravity, ask the agent:
-
-> "What skills do you have available?"
-
-You should see `flutter-code-review` and `flutter-cubit` listed. If not, the skills aren't in the global directory — re-run the "On a New Machine" steps above.
+- In **Antigravity App**: Check **Plugins > Installed > Skills & Rules** (and **Custom Agents**).
+- In **Antigravity IDE**: Open **… > Customizations** to inspect Skills, Rules, Hooks, and Agents.
+- In **Antigravity CLI**: Run `/skills`, `/agents`, and `/hooks`.
