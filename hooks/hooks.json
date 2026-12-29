@@ -1,0 +1,28 @@
+{
+  "flutter-architecture-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/flutter-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/flutter-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
