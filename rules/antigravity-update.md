@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Procedure and script to update Antigravity IDE on Windows (D: drive installation, C: LocalAppData NTFS junction, InnoSetup registry alignment, detached execution via D:/programming/install_antigravity_update.bat). Load whenever updating Antigravity, an upcoming update is available, or an update loop occurs."
+---
+
 # Antigravity IDE Update Rule & Procedure
 
 ## Overview & Cause of Update Issues
